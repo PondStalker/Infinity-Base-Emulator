@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>Infinity Base</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/link.css">
+<style nonce="__NONCE__">
+:root{
+  --bg:#1c1a14; --card:#29261eee; --line:#453f2c; --text:#f6eed6; --soft:#b0a47f; --hover:#38331f; --duck:#ffd21f; --duck2:#ffc400;
+  --bill:#ff9a45; --ok:#7bd695; --okbg:#1f3a28; --warn:#ffc267; --warnbg:#443213; --err:#ff9484; --errbg:#4a211b; --shadow:0 2px 10px #0006;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+html,body{height:100%;margin:0}
+body{font:14px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-weight:600;transition:background .12s,border-color .12s}
+button:hover:not(:disabled){background:var(--hover);border-color:var(--duck2)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--bill);outline-offset:1px}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px 8px}
+h1{font-size:21px;margin:0;letter-spacing:-.2px}
+.pill{display:flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#bbb}
+.pill.ok i{background:#37b35c}.pill.off i{background:#e0513f}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+/* the pad */
+#pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:4px 18px 12px}
+.spot{--glow:#0000;position:relative;min-height:176px;padding:12px;display:flex;flex-direction:column;gap:7px;border:2px solid var(--line)}
+.spot::after{content:"";position:absolute;inset:-2px;border-radius:16px;border:3px solid var(--glow);box-shadow:0 0 26px 2px var(--glow),inset 0 0 34px -6px var(--glow);pointer-events:none}
+/* the glow says how it is: green good, red empty or not accepted, yellow not connected; the game's own light is the bar at the bottom */
+.spot.good{--glow:#35d06a}.spot.bad{--glow:#ff4f3f}.spot.wait{--glow:#ffd21f}
+.lamp{--lamp:#0000;order:9;margin-top:auto;height:9px;border-radius:99px;border:1px solid var(--line);background:var(--lamp);box-shadow:0 0 14px var(--lamp)}
+.toy.no{border-color:#ff4f3f}
+.spot h2{margin:0;font-size:13px;color:var(--soft);display:flex;justify-content:space-between}
+.spot.drop{background:var(--hover)}
+.toy{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;border-radius:11px;background:#00000038;border:1px solid var(--line);z-index:1;cursor:grab}
+.toy b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toy small{color:var(--soft);font-size:12px;white-space:nowrap}
+.toy.main{border-color:color-mix(in srgb,var(--duck) 50%,var(--line));background:color-mix(in srgb,var(--duck) 9%,transparent)}
+.empty{margin:auto;color:var(--soft);font-size:13px}
+.go{padding:3px 9px;min-width:29px;font-size:12.5px;border-radius:8px;text-align:center}
+.go.x{border-color:transparent;background:none;color:var(--soft)}
+.go.here{background:var(--duck);border-color:var(--duck2);color:#3a2b00}
+/* list */
+main{flex:1;min-height:0;display:grid;grid-template-columns:236px 1fr;gap:14px;padding:0 18px 12px}
+nav{padding:8px;overflow:auto}
+nav button{display:flex;width:100%;justify-content:space-between;gap:8px;border:0;background:none;text-align:left;padding:6px 10px;font-weight:500;border-radius:9px}
+nav button b{font-weight:500;color:var(--soft);font-size:12.5px}
+nav button.sel{background:var(--duck);color:#3a2b00;font-weight:700}nav button.sel b{color:#6d5300}
+nav hr{border:0;border-top:1px solid var(--line);margin:7px 6px}
+#mid{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#tools{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+#figsearch{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+#list{flex:1;overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;align-content:start}
+.row{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;border-radius:11px;border:1px solid transparent;cursor:grab}
+.row:hover{background:var(--hover);border-color:var(--line)}
+.row div{flex:1;min-width:0}
+.row b,.row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--soft);font-size:12px}
+.row.on b{color:var(--duck)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);max-width:min(680px,90vw);padding:10px 16px;border-radius:12px;font-weight:600;background:var(--okbg);color:var(--ok);box-shadow:var(--shadow);opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}#toast.warn{background:var(--warnbg);color:var(--warn)}#toast.err{background:var(--errbg);color:var(--err)}
+button.main{background:var(--duck);border-color:var(--duck2)}
+button.main:hover:not(:disabled){background:var(--duck2)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);padding:20px 22px;width:min(520px,92vw);box-shadow:0 12px 50px #0005}
+dialog::backdrop{background:#2b220466}
+dialog h2{margin:0 0 8px;font-size:19px}
+dialog ul{padding-left:20px;margin:8px 0}dialog li{margin:5px 0}
+.end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#gone{position:fixed;inset:0;display:none;place-items:center;background:#000b;font-size:17px;font-weight:600}
+</style>
+<link rel="stylesheet" href="/theme.css" id="theme">
+<link rel="stylesheet" href="/looks.css">
+</head>
+<body>
+<header>
+  <h1>Infinity Base</h1>
+  <span class="pill" id="conn"><i></i><span>Connecting...</span></span>
+  <span class="pill" id="pads"><i></i><span>Base is sleeping...</span></span>
+  <span class="grow"></span>
+  <button id="look">Theme</button>
+  <button id="alloff">Take all off</button>
+  <button id="help" aria-label="Help" title="Help">?</button>
+</header>
+<section id="pad">
+  <div class="card spot" data-spot="2"><h2><span>Player 1</span><span></span></h2></div>
+  <div class="card spot" data-spot="1"><h2><span>Hexagon spot</span><span></span></h2></div>
+  <div class="card spot" data-spot="3"><h2><span>Player 2</span><span></span></h2></div>
+</section>
+<main>
+  <nav class="card" id="groups"></nav>
+  <section class="card" id="mid">
+    <div id="tools"><input id="figsearch" name="figsearch" type="search" autocomplete="off" aria-label="Search" placeholder="Search a character, world or disc (Star Wars, vehicle, costume...)" spellcheck="false"></div>
+    <div id="list"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<div id="gone">App closed. Open "Infinity Base" again</div>
+<script src="/link.js"></script>
+<script src="/theme.js"></script>
+<script nonce="__NONCE__">
+const B = /*BOOT*/null, $ = id => document.getElementById(id);
+let S = {online:null, game:false, awake:false, lights:[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]], slots:[], msg:{n:0}}, group = localStorage.group || "All";
+const T = Object.fromEntries(B.figs.map(t => [t.key, t]));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const api = (name, a = {}) => fetch("/api/" + name, {method:"POST", body:JSON.stringify({...a, token:B.token})}).catch(() => {});
+const isHex = t => t.kind === "Play set" || t.kind === "Hexagon disc";
+const where = key => (S.slots.find(s => s.key === key) || {}).spot;
+function buttons(key) {                                // where it can go; the place it is on now is yellow (click = take it off)
+  const spots = isHex(T[key]) ? [[1, "Put", "the hexagon spot"]] : [[2, "P1", "player 1"], [3, "P2", "player 2"]];
+  return spots.map(([spot, ch, name]) => { const here = where(key) === spot, b = el("button", "go" + (here ? " here" : ""), here && spot === 1 ? "On" : ch); b.title = here ? "Take off" : "Put on " + name; b.onclick = ev => { ev.stopPropagation(); here ? api("off", {key}) : api("put", {key, spot}); }; return b; });
+}
+const drag = (e, key) => { e.draggable = true; e.ondragstart = ev => ev.dataTransfer.setData("text/plain", key); return e; };
+/* ---------- the base ---------- */
+function drawPad() {
+  document.querySelectorAll(".spot").forEach(sp => {
+    const spot = +sp.dataset.spot, mine = S.slots.filter(s => s.spot === spot);
+    sp.querySelectorAll(".toy,.empty").forEach(x => x.remove());
+    if (!mine.length) sp.append(el("div", "empty", spot === 1 ? "Play set or up to 3 hexagon discs" : "Character and up to 2 power discs"));
+    mine.forEach(s => {
+      const t = T[s.key], big = t.kind === "Character" || t.kind === "Play set", c = drag(el("div", "toy" + (s.ok === false ? " no" : "") + (big ? " main" : "")), s.key), x = el("button", "go x", "✕");
+      x.title = "Take off"; x.onclick = () => api("off", {key:s.key});
+      c.append(el("b", "", t.name), el("small", "", big ? "" : t.group), ...(isHex(t) ? [] : buttons(s.key).filter(b => !b.classList.contains("here"))), x); c.title = t.name; sp.append(c);
+    });
+  });
+}
+document.querySelectorAll(".spot").forEach(sp => {
+  const lamp = el("div", "lamp"); lamp.title = "The light the game shows here"; sp.append(lamp);
+  sp.ondragover = ev => { ev.preventDefault(); sp.classList.add("drop"); };
+  sp.ondragleave = () => sp.classList.remove("drop");
+  sp.ondrop = ev => { ev.preventDefault(); sp.classList.remove("drop"); const key = ev.dataTransfer.getData("text/plain"); if (T[key]) api("put", {key, spot:+sp.dataset.spot}); };
+});
+/* ---------- lights, like on the real pad: [mode, r, g, b, ...]; 0 color, 2 fade (time, how often), 3 flash (on, off, how often) ---------- */
+const L = [1, 2, 3].map(() => ({from:[0,0,0], to:[0,0,0], mode:0, a:[0,0,0], at:0, sig:""}));
+const TICK = 40;                                       // ms per time step of the pad
+function lightNow(l, now) {
+  const t = (now - l.at) / TICK, mix = k => l.from.map((v, i) => v + (l.to[i] - v) * k);
+  if (l.mode === 2) { const len = Math.max(1, l.a[0]), n = l.a[1] || 1, k = t / len; if (n < 255 && k >= n) return n % 2 ? l.to : l.from; const step = Math.floor(k), f = k - step; return mix(step % 2 ? 1 - f : f); }
+  if (l.mode === 3) { const on = Math.max(1, l.a[0]), off = Math.max(1, l.a[1]), n = l.a[2] || 1, k = t / (on + off); if (n < 255 && k >= n) return l.from; return (t % (on + off)) < on ? l.to : l.from; }
+  return l.to;
+}
+function setLights(v) {
+  const now = performance.now();
+  v.forEach((x, i) => { const l = L[i], sig = x.join(); if (sig === l.sig) return; l.from = lightNow(l, now).slice(); l.to = x.slice(1, 4); l.mode = x[0]; l.a = x.slice(4); l.at = now; l.sig = sig; });
+}
+function drawGlow() {                                  // yellow until the game has everything, then red or green
+  const up = S.online && S.game && S.awake;
+  document.querySelectorAll(".spot").forEach(sp => {
+    const mine = S.slots.filter(s => s.spot === +sp.dataset.spot), no = mine.some(s => s.ok === false);
+    const st = !up ? "wait" : !mine.length || no ? "bad" : mine.every(s => s.ok) ? "good" : "wait";
+    sp.classList.remove("good", "bad", "wait"); sp.classList.add(st);
+    sp.title = st === "good" ? "Good" : !up ? "Not connected" : no ? "The game didnt take the red one" : st === "bad" ? "Empty" : "1 sec...";
+  });
+}
+(function glow() {
+  const now = performance.now();
+  L.forEach((l, i) => { const c = lightNow(l, now), m = Math.max(...c), sp = document.querySelector(`.spot[data-spot="${i + 1}"]`); const v = m < 6 ? "#0000" : `rgba(${c.map(x => Math.round(x * 255 / m)).join()},${(.25 + .75 * m / 255).toFixed(2)})`; if (sp.dataset.v !== v) { sp.dataset.v = v; sp.querySelector(".lamp").style.setProperty("--lamp", v); } });
+  requestAnimationFrame(glow);
+})();
+/* ---------- list ---------- */
+const GROUPS = {All: () => true, Characters: t => t.kind === "Character" && t.group !== "Unreleased", "Play sets": t => t.kind === "Play set", "Power discs": t => t.kind === "Power disc", "Hexagon discs": t => t.kind === "Hexagon disc", Unreleased: t => t.group === "Unreleased"};
+const WORLDS = [], seen = new Set();                   // characters by story, newest game first
+for (const g of ["3.0", "2.0", "1.0"]) for (const t of B.figs) if (t.kind === "Character" && t.game === g && t.group !== "Unreleased") { const w = t.group + (t.group === "Toy Box - Disney" ? " " + g : ""); if (!seen.has(w)) { seen.add(w); WORLDS.push(w); } t.world = w; }
+const inGroup = t => GROUPS[group] ? GROUPS[group](t) : t.world === group;
+if (!GROUPS[group] && !WORLDS.includes(group)) group = "All";
+function drawGroups() {
+  const add = (name, n) => { const b = el("button", name === group ? "sel" : "", name); b.append(el("b", "", n)); b.onclick = () => { group = localStorage.group = name; $("figsearch").value = ""; drawGroups(); drawList(); $("list").scrollTop = 0; }; $("groups").append(b); };
+  $("groups").replaceChildren();
+  Object.entries(GROUPS).forEach(([g, f]) => add(g, B.figs.filter(f).length));
+  $("groups").append(el("hr"));
+  WORLDS.forEach(w => add(w, B.figs.filter(t => t.world === w).length));
+}
+function drawList() {
+  const q = $("figsearch").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = B.figs.filter(t => q.length ? q.every(w => (t.name + " " + t.group + " " + t.kind + " " + t.game + (/Twilight|Empire|Force Awakens|Star Wars/.test(t.group + t.name) ? " star wars" : "")).toLowerCase().includes(w)) : inGroup(t));
+  $("list").replaceChildren(...hits.map(t => {
+    const r = drag(el("div", "row" + (where(t.key) ? " on" : "")), t.key), d = el("div");
+    d.append(el("b", "", t.name), el("small", "", (t.kind === "Play set" ? "Play set" : t.group) + " · " + t.game)); d.title = t.name;
+    r.append(d, ...buttons(t.key)); return r;
+  }), ...(hits.length ? [] : [el("div", "empty", "Nuh uh, aint a name bruh")]));
+}
+$("figsearch").oninput = drawList; $("alloff").onclick = () => api("alloff");
+/* ---------- news from the app ---------- */
+let lastMsg = 0, msgTimer = 0, lastSlots = "";
+Link.start(api); Theme.start(api, () => es.close(), "Infinity Base");
+const dlg = $("dlg"); dlg.onclick = ev => { if (ev.target === dlg) dlg.close(); };
+$("help").onclick = () => {
+  const l = el("ul"), b = el("button", "main", "Ok"), d = el("div", "end"); b.onclick = () => dlg.close(); d.append(b);
+  for (const t of [
+    "Hit P1 or P2 to put someone on for player 1 or 2. Hit the x to take them off",
+    "Start the game first, once it says Base is awake at the top youre good",
+    "No base? Its fine the plugin fakes one. If you wanna use your real one plug it in and restart the game",
+    "Each player fits 1 character and 2 power discs",
+    "Play sets and hexagon discs go on the hexagon spot, 1 play set or up to 3 discs",
+    "You can drag them onto the base too",
+    "Green = good, red = empty or the game didnt take it, yellow = not connected",
+    "The bar in each slot is the color the game shows on the base",
+    "Levels save by themselves",
+    "You can search worlds and discs too, like Star Wars or vehicle"
+  ]) l.append(el("li", "", t));
+  dlg.replaceChildren(el("h2", "", "How it works"), l, d); dlg.showModal();
+};
+const toast = (text, kind) => { clearTimeout(msgTimer); const t = $("toast"); t.textContent = text; t.className = "on " + kind; msgTimer = setTimeout(() => t.classList.remove("on"), 6000); };
+function update(s) {
+  S = s; Link.update(s.link, s.online);
+  const pill = (id, ok, text) => { $(id).className = "pill " + (ok ? "ok" : "off"); $(id).lastElementChild.textContent = text; };
+  pill("pads", s.awake, s.awake ? "Base is awake" : "Base is sleeping...");
+  setLights(s.lights);
+  const sig = JSON.stringify(s.slots); if (sig !== lastSlots) { lastSlots = sig; drawPad(); drawList(); }
+  drawGlow();
+  if (s.msg.n !== lastMsg) { lastMsg = s.msg.n; toast(s.msg.text, s.msg.kind); }
+}
+drawGroups(); drawPad(); drawGlow(); drawList(); $("figsearch").focus();
+let lost = 0; const es = new EventSource("/events?t=" + encodeURIComponent(B.token));
+es.onmessage = ev => { lost = 0; $("gone").style.display = "none"; update(JSON.parse(ev.data)); };
+es.onerror = () => { if (++lost > 3 || es.readyState === 2) $("gone").style.display = "grid"; };
+addEventListener("pagehide", () => navigator.sendBeacon("/api/bye", JSON.stringify({token:B.token})));
+</script>
+</body>
+</html>
