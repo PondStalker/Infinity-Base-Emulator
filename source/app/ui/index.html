@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinity Base</title>
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="/duck.ico">
 <link rel="stylesheet" href="/link.css">
 <style nonce="__NONCE__">
 :root{
@@ -19,12 +19,15 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 button:hover:not(:disabled){background:var(--hover);border-color:var(--duck2)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--bill);outline-offset:1px}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px 8px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 12px;padding:12px 18px 8px}
+header>.side{display:flex;align-items:center;gap:12px;white-space:nowrap}header>.side:last-child{justify-content:flex-end}
+#made{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px;max-width:160px;text-align:center;font-size:12px;line-height:1.35;color:var(--soft)}
+#made a{color:var(--duck);font-weight:600;text-decoration:none}#made a:hover{text-decoration:underline}
+@media (max-width:960px){header{grid-template-columns:1fr auto}#made{grid-area:1/1/2/3;max-width:none}}
 h1{font-size:21px;margin:0;letter-spacing:-.2px}
 .pill{display:flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line)}
 .pill i{width:9px;height:9px;border-radius:50%;background:#bbb}
 .pill.ok i{background:#37b35c}.pill.off i{background:#e0513f}
-.grow{flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 /* the pad */
 #pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:4px 18px 12px}
@@ -77,13 +80,17 @@ dialog ul{padding-left:20px;margin:8px 0}dialog li{margin:5px 0}
 </head>
 <body>
 <header>
+ <div class="side">
   <h1>Infinity Base</h1>
   <span class="pill" id="conn"><i></i><span>Connecting...</span></span>
   <span class="pill" id="pads"><i></i><span>Base is sleeping...</span></span>
-  <span class="grow"></span>
+ </div>
+ <div id="made"><span>Made by Pondstalker</span><a href="https://discord.gg/TZqhupXxmF" target="_blank" rel="noopener noreferrer">discord.gg/TZqhupXxmF</a></div>
+ <div class="side">
   <button id="look">Theme</button>
   <button id="alloff">Take all off</button>
   <button id="help" aria-label="Help" title="Help">?</button>
+ </div>
 </header>
 <section id="pad">
   <div class="card spot" data-spot="2"><h2><span>Player 1</span><span></span></h2></div>
