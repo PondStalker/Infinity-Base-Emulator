@@ -1,7 +1,7 @@
-# Infinity Base
+# Infinity Base Emulator
 by PondStalker
 
-Play Disney Infinity 3.0 on a PS4 without the base. Pick any figure, play set or power disc on your PC and it shows up in the game. Levels save too.
+Play Disney Infinity 3.0 on a PS4 without the base. Pick any figure, play set or power disc on your PC and it shows up in the game. Levels save too. Only works on PS4 with GoldHEN for now.
 
 Only get it from github.com/PondStalker, the release page has fingerprints if you wanna check your download.
 
