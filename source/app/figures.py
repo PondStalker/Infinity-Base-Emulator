@@ -38,8 +38,8 @@ def make(number, series):
 
 def catalog():
     """[{key, file, number, series, name, kind, group, game}], by kind and name"""
-    with open(os.path.join(HERE, "figures.json"), encoding="utf-8") as f:
-        out = json.load(f)
+    import link
+    out = json.loads(link.part(HERE, "figures.json"))
     for e in out:
         e["key"] = str(e["number"])
         e["file"] = "f%s.bin" % e["key"]
