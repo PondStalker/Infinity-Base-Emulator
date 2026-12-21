@@ -657,13 +657,13 @@ static void *worker(void *arg) {
         log_flush();
         sceKernelUsleep(250000);
     }
-    if (real_pad()) { logw("a real base is plugged in: staying off"); log_flush(); notify("Infinity base: the real one is used"); return 0; }
-    if (!entries_ok()) { log_flush(); notify("Infinity base: can't start (see log)"); return 0; }
+    if (real_pad()) { logw("a real base is plugged in: staying off"); log_flush(); notify("Disney Infinity: Using your real base"); return 0; }
+    if (!entries_ok()) { log_flush(); notify("Disney Infinity: Couldnt start, check the log"); return 0; }
     fake_init();
     logw("taking over");
     log_flush();
     mark_trying();
-    if (!entries_take()) { mark_write(0); log_flush(); notify("Infinity base: can't start (see log)"); return 0; }
+    if (!entries_take()) { mark_write(0); log_flush(); notify("Disney Infinity: Couldnt start, check the log"); return 0; }
     OrbisPthread th;
     int r = scePthreadCreate(&th, NULL, pump_thread, NULL, "infpad_pump");
     if (r != 0) { entries_back(); mark_write(0); logw("no pump thread (0x%x)", r); log_flush(); return 0; }
@@ -677,7 +677,7 @@ static void *worker(void *arg) {
         base_step(now);
         state_step(now);
         log_flush();
-        if (!said && g_awake == 3) { said = 1; notify("Infinity base connected"); }
+        if (!said && g_awake == 3) { said = 1; notify("Disney Infinity: Fake Base Connected"); }
         if (g_mark && now - at > 20000000ULL) { logw(g_mark == 2 ? "start went fine, the next one is short again" : "start went fine"); mark_write(0); }
         sceKernelUsleep(100000);
     }
