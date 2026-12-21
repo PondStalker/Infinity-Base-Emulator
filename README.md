@@ -21,7 +21,7 @@ Only get it from github.com/PondStalker, the release page has fingerprints if yo
 ```
 
 4. Make sure plugins are on in the GoldHEN settings
-5. Open `Infinity Base.exe` and hit Find my PS4, or type in its IP (Settings > Network > View Connection Status) and port 2121
+5. Unzip everything first, then open `Infinity Base.exe` and hit Find my PS4, or type in its IP (Settings > Network > View Connection Status) and port 2121. Keep the exe in the same folder as `parts`
 6. Start the game, once it says Base is awake you're good
 
 ## Wanna use your real base?
@@ -46,6 +46,6 @@ Check the game region, the plugins.ini lines, that plugins are on in GoldHEN and
 Take those 2 lines out of plugins.ini. Your figures stay on the PS4 in `/data/infpad` till you delete them.
 
 ## Don't trust the exe?
-`source` has all the code. Run `source/app/infpad.py` with Python, or build the exe yourself with `pip install pyinstaller pywebview` then `pyinstaller --onefile --windowed --add-data "ui;ui" --add-data "figures.json;." infpad.py`.
+All the code is in `source` on the GitHub page. Run `source/app/infpad.py` with Python, or build the exe yourself with `pip install pyinstaller pywebview` then `pyinstaller --windowed --add-data "ui;ui" --add-data "figures.json;." infpad.py`.
 
 No game files in here. Not made by or connected to Disney or Sony.
